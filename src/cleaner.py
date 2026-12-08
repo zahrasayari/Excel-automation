@@ -15,6 +15,6 @@ def load_and_clean_step1(file_path: str):
     df=df[(df["Quantity"] > 0) & df["UnitPrice"] > 0]
     print("Row count after keeping posetive Quantity and Price:", len(df))
 
-    df["Total Sales"]= df["Quantity"] * df["UnitPrice"]
-    print("Total revenue calculated:", round(df["Total Sales"].sum(),2))
+    df["TotalSales"]= df["Quantity"] * df["UnitPrice"]
+    print("Total revenue calculated:", round(df["TotalSales"].sum(),2))
     return df

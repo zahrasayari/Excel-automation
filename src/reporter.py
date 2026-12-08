@@ -31,3 +31,14 @@ def generate_summary_tables(df: pd.DataFrame):
         )
     .sort_values(by="YearMonth")
     )
+    return{
+        "Cleaned_Data": df,
+        "Sales_by_Country": sales_by_country,
+        "Top_20_Product": top_products,
+        "Monthly_Trend": monthly_trend,
+    }
+def export_multi_sheet_excel(sheets, output_path):
+    with pd.ExcelWriter(output_path, engine="openpyxl") as writer:
+        for sheet_name, data in sheets.items():
+            data.to_excel(writer, sheet_name=sheet_name, index=False)
+    print(f"Multi-sheet report saved successfully to : {output_path}")
