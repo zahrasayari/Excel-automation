@@ -2,8 +2,6 @@
 
 An end-to-end Python data engineering pipeline that processes over 540,000 retail transactions, cleans raw data, generates multi-sheet business intelligence summaries, and applies automated corporate Excel styling.
 
-## Project Structure
-
 ''' text 
 
 project4-excel-automation/
