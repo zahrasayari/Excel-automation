@@ -3,7 +3,6 @@
 An end-to-end Python data engineering pipeline that processes over 540,000 retail transactions, cleans raw data, generates multi-sheet business intelligence summaries, and applies automated corporate Excel styling.
 
 ''' text 
-
 project4-excel-automation/
 ├── data/
 │   ├── raw/                  # Raw dataset (online_retail_raw.xlsx)
@@ -13,7 +12,6 @@ project4-excel-automation/
 │   └── reporter.py           # Aggregation & openpyxl Excel styling module
 ├── main.py                   # Pipeline entry point
 └── README.md                 # Project documentation
-
 ''''
 
 
