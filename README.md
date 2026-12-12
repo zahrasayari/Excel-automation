@@ -1,31 +1,37 @@
-# Online Retail Excel Automation & Data Cleaning Pipeline
+# Automated Retail Sales ETL & Excel Reporting Pipeline
 
-An automated, modular Python pipeline designed to clean, validate, and process raw e-commerce transaction data from Excel files using pandas.
-
-## Project Overview
-
-Raw retail datasets often contain duplicate entries, missing product descriptions, cancelled invoices, and invalid pricing. This project automates the end-to-end preprocessing workflow—transforming raw Excel records into an analysis-ready dataset with calculated transaction revenues.
-
-## Key Cleaning & Processing Steps
-
-The pipeline (src/cleaner.py) executes the following sequential transformations on the **Online Retail** dataset:
-
-1. **Duplicate Removal:** Eliminates exact duplicate transaction records (541,909 $\rightarrow$ 536,641 rows).
-2. **Missing Value Handling:** Drops rows with missing Description fields (536,641 $\rightarrow$ 535,187 rows).
-3. **Cancellation Filtering:** Excludes returned/cancelled orders where InvoiceNo starts with 'C' (535,187 $\rightarrow$ 525,936 rows).
-4. **Data Validation:** Retains only valid transactions with strictly positive Quantity and UnitPrice (525,936 $\rightarrow$ 524,880 rows).
-5. **Feature Engineering:** Computes line-item revenue (TotalSales = Quantity * UnitPrice) and logs total revenue.
-6. **Automated Export:** Exports the cleaned dataset to data/processed/online_retail_cleaned.xlsx without index artifacts.
+An end-to-end Python data engineering pipeline that processes over 540,000 retail transactions, cleans raw data, generates multi-sheet business intelligence summaries, and applies automated corporate Excel styling.
 
 ## Project Structure
 
-```text
-Excel-automation/
+project4-excel-automation/
 ├── data/
-│   ├── raw/                  # Raw input Excel files (excluded from Git)
-│   └── processed/            # Cleaned Excel outputs (excluded from Git)
+│   ├── raw/                  # Raw dataset (online_retail_raw.xlsx)
+│   └── processed/            # Cleaned data & formatted multi-sheet Excel reports
 ├── src/
-│   └── cleaner.py            # Modular data cleaning and transformation functions
-├── main.py                   # Entry point orchestrating loading, cleaning, and export
-├── requirements.txt          # Project dependencies
-└── .gitignore                # Git exclusion rules
+│   ├── cleaner.py            # Data cleaning & revenue calculation module
+│   └── reporter.py           # Aggregation & openpyxl Excel styling module
+├── main.py                   # Pipeline entry point
+└── README.md                 # Project documentation
+
+
+## Key Features
+- **Automated Data Cleaning (src/cleaner.py):** Removes duplicate rows, handles missing product descriptions, filters out cancelled orders and non-positive quantities/prices, and computes total transaction revenue.
+- **Multi-Sheet Business Reporting (src/reporter.py):** Aggregates cleaned transactions into executive summary sheets (Cleaned_Data, Sales_by_Country, Top_20_Products, and Monthly_Trend).
+- **Corporate Excel Formatting:** Uses openpyxl to style header rows, freeze top panes, auto-fit column widths, align cell values, and apply financial currency ($#,##0.00) and integer (#,##0) number formats.
+
+## Tech Stack
+- **Language:** Python 3
+- **Libraries:** pandas, openpyxl
+- **Version Control:** Git & GitHub
+
+## How to Run
+1. Install dependencies:
+   pip install pandas openpyxl
+
+2. Place the raw dataset inside data/raw/online_retail_raw.xlsx.
+3. Execute the pipeline:
+   python main.py
+
+
+
